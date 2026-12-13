@@ -66,9 +66,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .city{font:700 13px "Barlow Condensed";letter-spacing:.02em}
 .pt.dim{opacity:.0;pointer-events:none}
 .country{font:700 15px "Barlow Condensed";fill:var(--mute);opacity:.6;letter-spacing:.3em;pointer-events:none}
+.hint{display:none;position:absolute;left:12px;bottom:14px;background:var(--card);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0002;pointer-events:none}
 @media(max-width:600px){.key{display:none}}
-@media(max-width:860px){.tools{position:static}.app.nxv .mapcol{order:2;position:relative;height:45vh}}
-@media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.mapcol{position:sticky;top:0;height:52vh;z-index:2}.panel{height:auto!important}}
+@media(max-width:860px){.tools{position:static}.app.nxv .mapcol{order:2}}
+@media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.mapcol{position:relative;height:46vh;min-height:300px}.panel{height:auto!important;overflow:visible}#map{touch-action:pan-y}.hint{display:block}}
 </style>
 <div class="lock" id="lock"><form id="lockf" autocomplete="on"><img src="icon-192.png" alt=""><h1>Family trip</h1><p>Enter the family password. You only need to do this once on each phone.</p>
 <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Family password" required><button>Open</button><p class="msg" id="lockmsg" role="alert"></p></form></div>
@@ -77,6 +78,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <nav class="days" id="days" aria-label="Days"></nav>
   <svg id="map" role="img" aria-label="Trip map"></svg>
   <div class="key"><span><i style="background:var(--acc)"></i>On your plan</span><span><i style="background:var(--ink)"></i>Hotel</span><span><i style="background:var(--acc2)"></i>Airport / station</span><span><i style="border:2px dashed var(--acc)"></i>Extra idea</span></div>
+  <div class="hint">Two fingers to move · + − to zoom</div>
   <div class="ctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="all" aria-label="Show whole trip">Trip</button></div>
 </section>
 
