@@ -20,6 +20,7 @@
 .lock button{font:600 18px Barlow,sans-serif;min-height:52px;border-radius:12px;border:0;background:#ff5a36;color:#fff}
 .lock .msg{color:#ffd84a;min-height:1.4em;opacity:1}
 body{padding-top:env(safe-area-inset-top)}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:95;min-height:52px;border:0;border-radius:14px;background:#0d6e8a;color:#fff;font:600 16px Barlow,sans-serif;box-shadow:0 6px 20px #0004}
 </style>
 <title>Patagonia 26</title>
 
@@ -249,7 +250,14 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 <script src="d3.min.js"></script>
 <script>
 (()=>{
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const APPV='20261213122339';let REG=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{REG=r;}).catch(()=>{});
+async function checkUpdate(){if(navigator.onLine===false)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==APPV)showUpd();}catch(e){}}
+function showUpd(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.className='upd';b.textContent='New version available — tap to update';
+  b.onclick=async()=>{b.textContent='Updating…';try{if(REG){await REG.update();await new Promise(res=>{const t=setTimeout(res,4000);navigator.serviceWorker.addEventListener('controllerchange',()=>{clearTimeout(t);res();},{once:true});});}}catch(e){}location.reload();};
+  document.body.appendChild(b);}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){checkUpdate();if(REG)REG.update().catch(()=>{});}});
+setTimeout(checkUpdate,3000);
 const lock=document.getElementById('lock'),f=document.getElementById('lockf'),pw=document.getElementById('pw'),msg=document.getElementById('lockmsg');
 let E=null;const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function data(){if(!E){const r=await fetch('data.json');if(!r.ok)throw new Error('net');E=await r.json();}return E;}
