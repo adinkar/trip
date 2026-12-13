@@ -232,6 +232,14 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .fold.mealnow>summary b{color:#2f8f5b}.fold.coffeenow>summary b{color:#8a5a2b}
 .sun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .sun span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.sun small{display:block;color:var(--mute);font-size:13px}.sun b{font:700 20px "Barlow Condensed";white-space:nowrap}
+
+.star{flex:none;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap}
+.star.on{background:#ffd84a;border-color:#e0b800;color:#13232d}
+.pk-b{flex:none;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.spot{position:relative}.spot>button.star.corner{position:absolute;top:8px;right:8px;z-index:1;display:inline-block;width:auto;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-align:center}.spot>button.star.corner.on{background:#ffd84a;border-color:#e0b800;color:#13232d}.spot.more .sb{padding-right:96px}
+.picks .pk-k{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:999px;background:var(--line);font-size:12px;font-weight:700;vertical-align:2px}
+.fold.picknow{margin:0;border-radius:0;border-left:0;border-right:0;padding:0 10px;background:light-dark(#fff7d1,#2a2410);border-top:0}
+.fold.picknow>summary b{color:#9a7400}.fold.picknow>.picks{margin:0 12px 12px}
 .stats div{font-size:14px;opacity:.85}.stats b{display:block;font:700 34px/1 "Barlow Condensed";color:var(--acc)}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
