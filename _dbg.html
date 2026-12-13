@@ -217,6 +217,19 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 
 .coffeenow{padding:14px 24px 6px;background:light-dark(#f4ede6,#221a14)}.coffeenow .nxk{font-weight:700;color:#8a5a2b;margin-bottom:8px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+.fold{margin:18px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary span{flex:1;min-width:0}.fold>summary b{display:block;font:700 20px "Barlow Condensed"}
+.fold>summary small{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fold>summary::after{content:"Show";flex:none;font-weight:600;font-size:14px;color:var(--acc2)}
+.fold[open]>summary::after{content:"Hide"}.fold[open]>summary small{white-space:normal}
+.fold>.meal,.fold>.note,.fold>.lk{margin-left:12px;margin-right:12px}.fold>.lk{margin-bottom:12px}.fold>.note{margin-bottom:12px}
+.fold>.meal{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 2px;margin:0 12px}
+.fold.mealnow,.fold.coffeenow{margin:0;border-radius:0;border-left:0;border-right:0;padding:0 10px}
+.fold.mealnow{background:light-dark(#eaf4ee,#10261b)}.fold.coffeenow{background:light-dark(#f4ede6,#221a14);border-top:0}
+.fold.mealnow>summary b{color:#2f8f5b}.fold.coffeenow>summary b{color:#8a5a2b}
 .stats div{font-size:14px;opacity:.85}.stats b{display:block;font:700 34px/1 "Barlow Condensed";color:var(--acc)}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
