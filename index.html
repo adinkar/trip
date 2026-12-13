@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .country{font:700 15px "Barlow Condensed";fill:var(--mute);opacity:.6;letter-spacing:.3em;pointer-events:none}
 .hint{display:none;position:absolute;left:12px;bottom:14px;background:var(--card);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0002;pointer-events:none}
 @media(max-width:600px){.key{display:none}}
-@media(max-width:860px){.tools{position:static}.app.nxv .mapcol{order:2}}
+@media(max-width:860px){.mebtn{order:-1;margin-left:0}.tools{position:static}.app.nxv .mapcol{order:2}}
 @media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.mapcol{position:relative;height:46vh;min-height:300px}.panel{height:auto!important;overflow:visible}#map{touch-action:pan-y}.hint{display:block}}
 </style>
 <div class="lock" id="lock"><form id="lockf" autocomplete="on"><img src="icon-192.png" alt=""><h1>Patagonia 2026 Trip</h1><p>Enter the family password. You only need to do this once on each phone.</p>
@@ -194,6 +194,17 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .aft{list-style:none;padding:0;margin:0;display:grid;gap:8px}.aft li{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .aft time{flex:none;width:6.2em;font-size:13px;color:var(--mute)}.aft time b{display:block;font:700 20px/1.1 "Barlow Condensed";color:var(--ink);white-space:nowrap}.aft small{display:block;color:var(--mute)}
 .px{margin-top:8px;font-size:15px}.px th{font-size:13px;color:var(--mute)}.cp.sm{min-height:32px;padding:2px 10px;font-size:13px}
+
+.mebtn{flex:none;margin-left:auto;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--acc2);background:var(--card);color:var(--acc2);font-weight:700;font-size:15px}
+.who{position:fixed;inset:0;z-index:90;background:#13232de6;display:grid;place-items:center;padding:20px}.who[hidden]{display:none}
+.whow{background:var(--bg);color:var(--ink);border-radius:18px;padding:24px;width:min(420px,100%)}.whow h2{font-size:32px;margin:0 0 8px}.whow p{margin:0 0 16px;color:var(--mute)}
+.whob{display:grid;grid-template-columns:1fr 1fr;gap:10px}.whob button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 22px "Barlow Condensed"}
+.whob button.on,.whob button:hover{border-color:var(--acc);color:var(--acc)}.whox{margin-top:12px;width:100%;min-height:44px;border:0;background:none;color:var(--mute);font-weight:600}
+.myseat{font-size:18px}.myseat b{font:700 30px "Barlow Condensed";margin:0 4px}.nx .myseat .tbtn{margin-left:6px;background:#13232d;color:#fff}
+.px tr.me td{background:light-dark(#fff3c4,#3a3410);font-weight:700}
+.seat.me{background:light-dark(#fff3c4,#3a3410);border-radius:8px;padding:6px 8px}
+.pk th.me,.pk td.me{background:light-dark(#fff3c4,#3a3410)}.prog .me{border-color:var(--acc);border-width:2px}
+.mine{display:flex;gap:8px;align-items:center;font-weight:600;margin:6px 0}.mine[hidden]{display:none}.mine input{width:22px;height:22px;accent-color:var(--acc)}
 .stats div{font-size:14px;opacity:.85}.stats b{display:block;font:700 34px/1 "Barlow Condensed";color:var(--acc)}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
