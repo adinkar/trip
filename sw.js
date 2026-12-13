@@ -1,4 +1,4 @@
-const C='trip-v8';
+const C='trip-v9';
 const A=['./','index.html','d3.min.js','geo.json','data.json','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
 'fonts/barlow-latin-400-normal.woff2','fonts/barlow-latin-500-normal.woff2','fonts/barlow-latin-600-normal.woff2','fonts/barlow-condensed-latin-600-normal.woff2','fonts/barlow-condensed-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()));});
