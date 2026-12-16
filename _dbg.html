@@ -69,8 +69,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .country{font:700 15px "Barlow Condensed";fill:var(--mute);opacity:.6;letter-spacing:.3em;pointer-events:none}
 .hint{display:none;position:absolute;left:12px;bottom:14px;background:var(--card);border-radius:10px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0002;pointer-events:none}
 @media(max-width:600px){.key{display:none}}
-@media(max-width:860px){.mebtn{order:-1;margin-left:0}.tools{position:static}.app.nxv .mapcol{order:2}}
-@media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.mapcol{position:relative;height:46vh;min-height:300px}.panel{height:auto!important;overflow:visible}#map{touch-action:pan-y}.hint{display:block}}
+
 </style>
 <div class="lock" id="lock"><form id="lockf" autocomplete="on"><img src="icon-192.png" alt=""><h1>Patagonia 26</h1><p>Enter the family password. You only need to do this once on each phone.</p>
 <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Family password" required><button>Open</button><p class="msg" id="lockmsg" role="alert"></p></form></div>
@@ -242,6 +241,44 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .fold.picknow{margin:0;border-radius:0;border-left:0;border-right:0;padding:0 10px;background:light-dark(#fff7d1,#2a2410);border-top:0}
 .fold.picknow>summary b{color:#9a7400}.fold.picknow>.picks{margin:0 12px 12px}
 .stats div{font-size:14px;opacity:.85}.stats b{display:block;font:700 34px/1 "Barlow Condensed";color:var(--acc)}
+/* --- app tab bar + today --- */
+.tools{justify-content:space-between;gap:2px;padding:4px 6px;overflow:visible}
+.tools a{flex:1 1 0;flex-direction:column;justify-content:center;gap:1px;min-height:52px;padding:4px 2px;border:0;border-radius:12px;font-size:12px;font-weight:600;color:var(--mute)}
+.tools a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tools a[href="#more"] svg{fill:currentColor;stroke:none}
+.tools a[aria-current]{background:light-dark(#fde3dc,#3a2620);color:var(--acc);border:0}
+.morel{display:grid;gap:10px}.morel a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.morel b{display:block;font:700 22px "Barlow Condensed"}.morel small{color:var(--mute);font-size:15px}
+.mewho{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.mewho .mebtn{margin-left:0}
+.th{background:var(--ink);color:var(--bg);padding:18px 22px 16px}
+.thk{font-weight:700;font-size:14px;color:#ffd84a;text-transform:uppercase;letter-spacing:.06em}
+.th h2{font-size:clamp(34px,5vw,48px);margin:4px 0 0;line-height:1}.th h2 a{color:inherit;text-decoration:none}
+.tht{margin:4px 0 0;opacity:.85;font-size:16px}
+.thw{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px;opacity:.95}.thw b{font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:14px}
+.seg a{height:8px;border-radius:4px;background:#ffffff2e}.seg a.done{background:#ffffff80}.seg a.on{background:#ffd84a;height:12px;margin-top:-2px}
+.thgo{display:inline-block;margin-top:12px;color:#ffd84a;font-weight:700;text-decoration:none;min-height:24px}
+.nowline{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;background:#2f8f5b;color:#fff;padding:10px 22px}
+.nowline span{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.nowline b{font:700 19px "Barlow Condensed"}.nowline small{opacity:.9}
+.cub{padding-bottom:6px}.cu{margin:0 0 14px}
+.cuh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:700 18px "Barlow Condensed";color:var(--ink);text-decoration:none;padding:4px 0 6px;border-bottom:2px solid var(--line);margin-bottom:8px}
+.cuh span{font:600 14px Barlow;color:var(--acc2)}
+.cu.istoday .cuh{border-color:#ffd84a}
+.cu .aft time{width:5.2em;font:700 20px/1.1 "Barlow Condensed";color:var(--ink);white-space:nowrap}
+.cun{margin:0;color:var(--mute)}
+.tpill{display:inline-block;background:#ffd84a;color:#13232d;font:700 12px Barlow;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.tpill.done{background:#ffffff30;color:inherit}
+.hero.istoday{box-shadow:inset 6px 0 0 #ffd84a}
+.spot.istoday{border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a}.spot.past{opacity:.6}
+.days button.istoday{box-shadow:inset 0 0 0 2px #ffd84a}.days button.istoday b{color:#ffd84a}.days button.istoday[aria-pressed=true] b{color:#fff}
+.days button.past{opacity:.55}
+@media(min-width:861px){.tools{position:sticky;top:0}}
+@media(max-width:860px){
+ .tools{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;border-top:1px solid var(--line);border-bottom:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0001}
+ .panel{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .app.noMap .mapcol{display:none}
+}
+@media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.mapcol{position:relative;height:46vh;min-height:300px}.panel{height:auto!important;overflow:visible}#map{touch-action:pan-y}.hint{display:block}}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
 </div>
