@@ -279,6 +279,10 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
  .app.noMap .mapcol{display:none}
 }
 @media(max-width:860px){.app{grid-template-columns:1fr;height:auto}.mapcol{position:relative;height:46vh;min-height:300px}.panel{height:auto!important;overflow:visible}#map{touch-action:pan-y}.hint{display:block}}
+.qrrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0 4px}
+.qrb{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:12px;border:0;background:#13232d;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.qrb svg{width:30px;height:30px;flex:none}.qrb b{display:block;font:700 18px/1.1 "Barlow Condensed"}.qrb small{font-size:13px;opacity:.85}
+.qrb:not(.me){background:#fff;color:#13232d}.qrb.me{box-shadow:0 0 0 3px #fff8}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
 </div>
@@ -287,7 +291,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 <script src="d3.min.js"></script>
 <script>
 (()=>{
-const APPV='20261216151927';let REG=null;
+const APPV='20261216185254';let REG=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{REG=r;}).catch(()=>{});
 async function checkUpdate(){if(navigator.onLine===false)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==APPV)showUpd();}catch(e){}}
 function showUpd(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.className='upd';b.textContent='New version available — tap to update';
