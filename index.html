@@ -287,6 +287,8 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .calcard b{font:700 24px "Barlow Condensed"}.calcard small{font-size:15px;opacity:.9}
 .calbtn{justify-self:start;background:#ffd84a;color:#13232d;border:0;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px}
 .calhow summary{cursor:pointer;color:#ffd84a;font-weight:600;min-height:32px}.calhow ol{margin:6px 0;padding-left:20px}.calhow p{margin:4px 0;opacity:.85;font-size:14px}
+.spic{display:block;width:100%;padding:0;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}.spic img{display:block;width:100%;height:auto}
+.dcomic{margin:12px 0 4px}.dcomic figcaption{font-size:14px;color:var(--mute);margin-top:4px;text-align:center}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
 </div>
@@ -295,7 +297,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 <script src="d3.min.js"></script>
 <script>
 (()=>{
-const APPV='20261218112729';let REG=null;
+const APPV='20261218135033';let REG=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{REG=r;}).catch(()=>{});
 async function checkUpdate(){if(navigator.onLine===false)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==APPV)showUpd();}catch(e){}}
 function showUpd(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.className='upd';b.textContent='New version available — tap to update';
