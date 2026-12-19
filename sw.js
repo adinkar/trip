@@ -1,4 +1,4 @@
-const V='20261218192849',C='trip-'+V;
+const V='20261219044124',C='trip-'+V;
 const A=['./','index.html','d3.min.js','geo.json','data.json','guest.json','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
 'fonts/barlow-latin-400-normal.woff2','fonts/barlow-latin-500-normal.woff2','fonts/barlow-latin-600-normal.woff2','fonts/barlow-condensed-latin-600-normal.woff2','fonts/barlow-condensed-latin-700-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
