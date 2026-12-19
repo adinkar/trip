@@ -322,6 +322,11 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .trstrip{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#fff;color:#13232d;border-left:6px solid #e0a100}.trstrip.self{border-left-color:#e8502a}
 .trstrip b{display:block}.trstrip span{display:block;font-size:14px;color:#445}.trstrip .lgfb summary{color:#0d6e8a}
 .lg.spot{border-left-color:#5aa9d6;background:light-dark(#eef6fb,#1b2a33)}.lg.spot .lgst{color:#2a7bab}
+.trc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.trc button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Barlow;padding:0 12px;cursor:pointer}
+.trc button[aria-checked=true]{background:#13232d;color:#fff;border-color:#13232d}
+.trstrip .trc button{background:#fff;color:#13232d;border-color:#ccd}.trstrip .trc button[aria-checked=true]{background:#13232d;color:#fff}
+.trrem{margin:6px 0 0;font-size:14px}.trstrip.chosen{border-left-color:#3cc47c}
+.lg .trrem b{display:inline}.lg.chosen{border-left-color:#3cc47c;background:light-dark(#eef8f2,#1b2e24)}.lg.chosen .lgst{color:#1f7a49}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
 </div>
@@ -330,7 +335,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 <script src="d3.min.js"></script>
 <script>
 (()=>{
-const APPV='20261218192354';let REG=null;
+const APPV='20261218192849';let REG=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{REG=r;}).catch(()=>{});
 async function checkUpdate(){if(navigator.onLine===false)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==APPV)showUpd();}catch(e){}}
 function showUpd(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.className='upd';b.textContent='New version available — tap to update';
