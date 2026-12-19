@@ -251,26 +251,26 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .morel b{display:block;font:700 22px "Barlow Condensed"}.morel small{color:var(--mute);font-size:15px}
 .mewho{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.mewho .mebtn{margin-left:0}
 .th{background:var(--ink);color:var(--bg);padding:18px 22px 16px}
-.thk{font-weight:700;font-size:14px;color:#ffd84a;text-transform:uppercase;letter-spacing:.06em}
+.thk{font-weight:700;font-size:14px;color:#8fd3ff;text-transform:uppercase;letter-spacing:.06em}
 .th h2{font-size:clamp(34px,5vw,48px);margin:4px 0 0;line-height:1}.th h2 a{color:inherit;text-decoration:none}
 .tht{margin:4px 0 0;opacity:.85;font-size:16px}
 .thw{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px;opacity:.95}.thw b{font-weight:700}
 .seg{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:14px}
-.seg a{height:8px;border-radius:4px;background:#ffffff2e}.seg a.done{background:#ffffff80}.seg a.on{background:#ffd84a;height:12px;margin-top:-2px}
-.thgo{display:inline-block;margin-top:12px;color:#ffd84a;font-weight:700;text-decoration:none;min-height:24px}
-.nowline{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;background:#2f8f5b;color:#fff;padding:10px 22px}
+.seg a{height:8px;border-radius:4px;background:#ffffff2e}.seg a.done{background:#ffffff80}.seg a.on{background:#8fd3ff;height:12px;margin-top:-2px}
+.thgo{display:inline-block;margin-top:12px;color:#8fd3ff;font-weight:700;text-decoration:none;min-height:24px}
+.nowline{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;background:#1f5f8b;color:#fff;padding:10px 22px}
 .nowline span{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.nowline b{font:700 19px "Barlow Condensed"}.nowline small{opacity:.9}
 .cub{padding-bottom:6px}.cu{margin:0 0 14px}
 .cuh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:700 18px "Barlow Condensed";color:var(--ink);text-decoration:none;padding:4px 0 6px;border-bottom:2px solid var(--line);margin-bottom:8px}
 .cuh span{font:600 14px Barlow;color:var(--acc2)}
-.cu.istoday .cuh{border-color:#ffd84a}
+.cu.istoday .cuh{border-color:#8fd3ff}
 .cu .aft time{width:5.2em;font:700 20px/1.1 "Barlow Condensed";color:var(--ink);white-space:nowrap}
 .cun{margin:0;color:var(--mute)}
-.tpill{display:inline-block;background:#ffd84a;color:#13232d;font:700 12px Barlow;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.tpill{display:inline-block;background:#8fd3ff;color:#13232d;font:700 12px Barlow;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:2px}
 .tpill.done{background:#ffffff30;color:inherit}
-.hero.istoday{box-shadow:inset 6px 0 0 #ffd84a}
-.spot.istoday{border-color:#ffd84a;box-shadow:0 0 0 2px #ffd84a}.spot.past{opacity:.6}
-.days button.istoday{box-shadow:inset 0 0 0 2px #ffd84a}.days button.istoday b{color:#ffd84a}.days button.istoday[aria-pressed=true] b{color:#fff}
+.hero.istoday{box-shadow:inset 6px 0 0 #8fd3ff}
+.spot.istoday{border-color:#8fd3ff;box-shadow:0 0 0 2px #8fd3ff}.spot.past{opacity:.6}
+.days button.istoday{box-shadow:inset 0 0 0 2px #8fd3ff}.days button.istoday b{color:#8fd3ff}.days button.istoday[aria-pressed=true] b{color:#fff}
 .days button.past{opacity:.55}
 @media(min-width:861px){.tools{position:sticky;top:0}}
 @media(max-width:860px){
@@ -304,6 +304,11 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .wind{border-left:6px solid #2f8f5b;background:light-dark(#eaf6ef,#1f3328);border-radius:10px;padding:10px 14px;margin:10px 0}
 .wind.mid{border-color:#e0a100;background:light-dark(#fff6dc,#3a3320)}.wind.high{border-color:#c0392b;background:light-dark(#fdecea,#3a2422)}
 .wind h3{margin:0 0 4px;font:700 20px "Barlow Condensed"}.wind p{margin:4px 0}
+.nx.later{background:#cdeedb}.nx.soon{background:#ffd84a}
+.nxst{display:inline-flex;align-items:center;gap:8px;font:700 13px Barlow;text-transform:uppercase;letter-spacing:.07em;background:#13232d;color:#fff;border-radius:999px;padding:4px 12px 4px 10px;margin-bottom:10px}
+.nxst i{width:10px;height:10px;border-radius:50%;background:#3cc47c}.nx.soon .nxst i{background:#ffd84a}.nx.now .nxst{background:#fff;color:#c2361b}.nx.now .nxst i{background:#e8502a}
+.nxbar.later{background:#cdeedb}.nxbar.now{background:var(--acc);color:#fff}
+.nxlegend{font-size:13px;color:var(--mute);margin:6px 22px 0}.nxlegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 10px}
 </style>
 <section class="panel" id="panel" aria-live="polite"></section>
 </div>
@@ -312,7 +317,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 <script src="d3.min.js"></script>
 <script>
 (()=>{
-const APPV='20261218181842';let REG=null;
+const APPV='20261218182213';let REG=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{REG=r;}).catch(()=>{});
 async function checkUpdate(){if(navigator.onLine===false)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==APPV)showUpd();}catch(e){}}
 function showUpd(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.className='upd';b.textContent='New version available — tap to update';
