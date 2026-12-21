@@ -176,9 +176,10 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .tform{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}.tform label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .tform input,.tform select{font:16px Barlow;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 .today a{color:#13232d;font-weight:700}
-.lb{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:12px}.lb[hidden]{display:none}
+.lb{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}.lb[hidden]{display:none}
 .lbw{background:#fff;color:#111;border-radius:14px;max-width:min(980px,100%);max-height:100%;overflow:auto;padding:10px}
-.lbt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;padding:2px 4px 8px}
+.lbt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;padding:6px 4px 8px;position:sticky;top:-10px;z-index:1;background:#fff}
+#lbx{min-width:52px;min-height:52px;font-size:26px}
 .lbt button,.lbnav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #ccc;background:#fff;color:#111;font-size:18px}
 .lb img{display:block;width:100%;height:auto;background:#fff}.lbh{margin:8px 4px 0;font-size:13px;color:#555}
 .lbnav{display:flex;justify-content:space-between;margin-top:8px}.lbnav button{font-size:15px;padding:0 14px}.lbnav button[hidden]{visibility:hidden;display:block}
@@ -352,7 +353,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 <script src="d3.min.js"></script>
 <script>
 (()=>{
-const APPV='20261221113343';let REG=null;
+const APPV='20261221114602';let REG=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{REG=r;}).catch(()=>{});
 async function checkUpdate(){if(navigator.onLine===false)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==APPV)showUpd();}catch(e){}}
 function showUpd(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.className='upd';b.textContent='New version available — tap to update';
