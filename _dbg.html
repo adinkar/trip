@@ -266,6 +266,13 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .qrrow.fam:not(.open) .qrb:not(.me){display:none}.famtog{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;font:600 15px Barlow,sans-serif;opacity:.85}
 .nxmore{margin:6px 0}.nxmore>summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
 .moretoday{margin:8px 12px 16px}
+.dsecs{display:grid;gap:8px;margin:18px 0 8px}.dsecs>.fold{margin:0}
+.dsec{border:1px solid light-dark(#dde4e8,#24363f);border-radius:14px;background:light-dark(#fff,#16252e)}
+.dsec>summary{list-style:none;cursor:pointer;padding:12px 14px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dsec>summary::-webkit-details-marker{display:none}.dsec>summary::after{content:'›';font-size:24px;line-height:1;opacity:.6;transition:transform .15s}.dsec[open]>summary::after{transform:rotate(90deg)}
+.dsec>summary span{display:grid;gap:2px}.dsec>summary b{font:700 19px 'Barlow Condensed',sans-serif}.dsec>summary small{opacity:.75;font-size:14px}
+.dsb{padding:0 14px 14px}.daytimes li.past{opacity:.5}.daytimes li.nxt{font-weight:600}.daytimes li.nxt time{color:#e8502a}
+.dnext{display:block;margin-top:10px;color:inherit;text-decoration:none;background:#ffffff1f;border-radius:10px;padding:8px 12px}
 .nowqr{flex-basis:100%;margin-top:8px}.nowqr>small{display:block;margin-bottom:6px;opacity:.9}.nowqr .qrrow{margin:0}
 .nowline span{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.nowline b{font:700 19px "Barlow Condensed"}.nowline small{opacity:.9}
 .cub{padding-bottom:6px}.cu{margin:0 0 14px}
