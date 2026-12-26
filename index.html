@@ -256,7 +256,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 .th h2{font-size:clamp(34px,5vw,48px);margin:4px 0 0;line-height:1}.th h2 a{color:inherit;text-decoration:none}
 .tht{margin:4px 0 0;opacity:.85;font-size:16px}
 .thw{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px;opacity:.95}.thw b{font-weight:700}
-.seg{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:14px}
+.seg{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:14px}
 .seg a{height:8px;border-radius:4px;background:#ffffff2e}.seg a.done{background:#ffffff80}.seg a.on{background:#8fd3ff;height:12px;margin-top:-2px}
 .thgo{display:inline-block;margin-top:12px;color:#8fd3ff;font-weight:700;text-decoration:none;min-height:24px}
 .nowline{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;background:#1f5f8b;color:#fff;padding:10px 22px}
@@ -364,7 +364,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:6px 8px;border-bottom:1p
 <script src="d3.min.js"></script>
 <script>
 (()=>{
-const APPV='20261225151443';let REG=null;
+const APPV='20261226132959';let REG=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{REG=r;}).catch(()=>{});
 async function checkUpdate(){if(navigator.onLine===false)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==APPV)showUpd();}catch(e){}}
 function showUpd(){if(document.getElementById('upd'))return;const b=document.createElement('button');b.id='upd';b.className='upd';b.textContent='New version available — tap to update';
